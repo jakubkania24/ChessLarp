@@ -64,7 +64,7 @@ if(typeof Chess!=='function'){document.body.innerHTML='<p style="padding:30px;co
 const defaultStats={solved:0,streak:0,best:0};let stats;try{stats={...defaultStats,...JSON.parse(localStorage.getItem('chesslarp-stats')||'{}')}}catch(e){stats={...defaultStats}}
 function saveStats(){localStorage.setItem('chesslarp-stats',JSON.stringify(stats));$('solved').textContent=stats.solved;$('streak').textContent=stats.streak;$('best').textContent=stats.best}saveStats();
 const sessionStart=Date.now();setInterval(()=>$('minutes').textContent=Math.floor((Date.now()-sessionStart)/60000)+' min',15000);
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='analysis'&&analysisGame)drawAnalysis()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='analysis'&&analysisGame)renderAnalysis()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function squareCoords(s,orientation){let file=FILES.indexOf(s[0]),rank=Number(s[1])-1;return orientation==='b'?{x:7-file,y:rank}:{x:file,y:7-rank}}
 const boardArrows=new Map(),arrowDraft=new Map();
