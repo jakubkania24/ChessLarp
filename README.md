@@ -1,23 +1,30 @@
 # ChessLarp
 
-Responsywna aplikacja treningowa szachów publikowana przez GitHub Pages.
+Responsywna aplikacja treningowa szachów publikowana jako statyczna strona GitHub Pages.
 
 ## Funkcje
-- Interaktywna szachownica oparta na chess.js i legalne ruchy w zadaniach.
-- Informacja o błędnym ruchu, cofnięcie i czerwone podświetlenie.
-- Trening pamięci pozycyjnej oraz rozpoznawania pól z automatycznym przejściem po poprawnej odpowiedzi.
-- Import PGN oraz pobieranie ostatnich partii z publicznego profilu Chess.com.
-- Nawigacja responsywna i lokalny zapis postępów.
-- Próba uruchomienia Stockfish w przeglądarce; gdy Worker/CDN/WASM nie zadziała, aplikacja uczciwie pokazuje wyłącznie uproszczoną ocenę materiału.
+- Responsywny interfejs desktop/mobile i plansze mieszczące się w ramkach.
+- Animowane przesuwanie figur, podświetlanie legalnych ruchów oraz animacja błędnego ruchu i jego cofnięcie.
+- Reset zadania, historia poprzednich pozycji i losowana kolejność zadań.
+- Generator unikalnych, legalnych pozycji matowych (mat w jednym) na potrzeby treningu taktyki.
+- Trening pamięci pozycyjnej, rozpoznawania pól oraz wizualizacji skoczka.
+- Import PGN oraz pobieranie partii z publicznego profilu Chess.com.
+- Stockfish 19 lite single-threaded WebAssembly, analiza pozycji, PV i pasek przewagi białych.
+- Statystyki zapisywane lokalnie w przeglądarce.
 
 ## Uruchomienie
-Po wdrożeniu otwórz stronę GitHub Pages. Do działania wymagane jest połączenie z internetem (biblioteka szachowa, fonty, opcjonalny Stockfish).
+Otwórz stronę GitHub Pages. Wymagane jest połączenie z internetem dla chess.js, fontów, API Chess.com i plików Stockfish.
 
 ## Publikacja
-Workflow GitHub Actions publikuje zawartość repozytorium po pushu do main. W razie potrzeby wybierz Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+GitHub Actions publikuje zawartość repozytorium po pushu do `main`. Źródło GitHub Pages powinno być ustawione na **GitHub Actions**.
 
 ## Ograniczenia
-- Wbudowana pula puzzli jest mała i demonstracyjna, nie jest jeszcze pełną bazą tysięcy zadań.
-- Stockfish zależy od dostępności zewnętrznego pliku i obsługi Worker/WASM w przeglądarce. Nie deklarujemy analizy silnikowej, jeśli silnik nie wystartował.
-- Postępy zapisują się lokalnie i nie synchronizują między urządzeniami.
+- Wbudowany generator puzzli koncentruje się obecnie na matach w jednym ruchu; to nie jest jeszcze pełna baza taktyczna Lichess/Chess.com.
+- Stockfish jest pobierany z jsDelivr przy pierwszej analizie. Jeśli CDN, Worker lub WASM są blokowane przez przeglądarkę/sieć, analiza pokaże błąd uruchomienia zamiast udawać wynik.
+- Analiza całej partii wykonuje analizę każdej pozycji po kolei i może potrwać.
+- Postępy są przechowywane lokalnie i nie synchronizują się między urządzeniami.
 - Import partii Chess.com wymaga publicznego profilu i dostępności ich API.
+
+## Technologie
+- chess.js 0.10.3
+- Stockfish 19 lite single-threaded (WASM, GPL-3.0)
