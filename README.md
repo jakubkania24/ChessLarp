@@ -31,3 +31,10 @@ GitHub Actions publikuje zawartość repozytorium po pushu do `main`. Źródło 
 ## Technologie
 - chess.js 0.10.3
 - Stockfish 19 lite single-threaded (WASM, GPL-3.0)
+
+
+### Ostatnie poprawki interfejsu i analizy
+- Stockfish 19 Lite uruchamia się przez osobny Worker z automatycznym przełączeniem pomiędzy źródłami CDN (w tym poprawną ścieżką pakietu `/bin/`).
+- Oceny Chess.com (Rapid, Blitz, Bullet i Daily) są pobierane razem z listą partii.
+- Rysowanie adnotacji usuwa poprzednią warstwę SVG przed ponownym renderowaniem; powtórzenie tej samej strzałki lub znacznika usuwa ją.
+- Zaznaczenie figury usuwa adnotacje, a przeciąganie pokazuje legalne pola docelowe.
